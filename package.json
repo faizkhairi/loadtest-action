@@ -1,0 +1,20 @@
+{
+  "name": "loadtest-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action to run HTTP load tests and post results as PR comments",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.ts --out dist --minify",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vercel/ncc": "^0.38.3",
+    "typescript": "^5.7.0"
+  }
+}

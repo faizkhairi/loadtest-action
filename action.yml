@@ -1,0 +1,64 @@
+name: 'Loadtest Action'
+description: 'Run HTTP load tests in CI and post results as a PR comment. Powered by @faizkhairi/loadtest-cli.'
+author: 'faizkhairi'
+
+branding:
+  icon: 'zap'
+  color: 'orange'
+
+inputs:
+  url:
+    description: 'Target URL to load test'
+    required: true
+  requests:
+    description: 'Total number of requests'
+    required: false
+    default: '100'
+  concurrency:
+    description: 'Number of concurrent requests'
+    required: false
+    default: '10'
+  method:
+    description: 'HTTP method (GET, POST, PUT, DELETE)'
+    required: false
+    default: 'GET'
+  headers:
+    description: 'HTTP headers as JSON string (e.g. {"Authorization": "Bearer token"})'
+    required: false
+    default: '{}'
+  body:
+    description: 'Request body for POST/PUT requests'
+    required: false
+    default: ''
+  threshold:
+    description: 'P95 latency threshold in ms. Action fails if exceeded.'
+    required: false
+    default: '0'
+  comment:
+    description: 'Post results as PR comment (true/false)'
+    required: false
+    default: 'true'
+  token:
+    description: 'GitHub token for PR comments'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  avg:
+    description: 'Average latency in ms'
+  p50:
+    description: 'P50 latency in ms'
+  p95:
+    description: 'P95 latency in ms'
+  p99:
+    description: 'P99 latency in ms'
+  rps:
+    description: 'Requests per second'
+  errors:
+    description: 'Number of failed requests'
+  results:
+    description: 'Full results as JSON'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
