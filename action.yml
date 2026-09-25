@@ -1,5 +1,5 @@
 name: 'Loadtest Action'
-description: 'Run HTTP load tests in CI and post results as a PR comment. Powered by @faizkhairi/loadtest-cli.'
+description: 'Run HTTP load tests in CI and post results as a PR comment. Standalone Node.js action, uses the same measurement approach (percentile latencies, concurrent batches) as @faizkhairi/loadtest-cli.'
 author: 'faizkhairi'
 
 branding:

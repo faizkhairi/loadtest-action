@@ -1,6 +1,6 @@
 import * as core from '@actions/core'
 import * as github from '@actions/github'
-import { execSync } from 'child_process'
+import { computeLatencyStats } from './stats'
 
 interface LoadTestResult {
   totalRequests: number
@@ -130,31 +130,17 @@ async function runLoadTest(opts: LoadTestOptions): Promise<LoadTestResult> {
   }
 
   const totalTime = Date.now() - startTime
-  latencies.sort((a, b) => a - b)
-
-  const sum = latencies.reduce((a, b) => a + b, 0)
-  const avgLatency = sum / latencies.length
+  const stats = computeLatencyStats(latencies)
 
   return {
     totalRequests: latencies.length,
     successfulRequests: latencies.length - failedRequests,
     failedRequests,
     totalTime,
-    avgLatency,
-    minLatency: latencies[0] || 0,
-    maxLatency: latencies[latencies.length - 1] || 0,
-    p50: percentile(latencies, 50),
-    p95: percentile(latencies, 95),
-    p99: percentile(latencies, 99),
+    ...stats,
     rps: (latencies.length / totalTime) * 1000,
     statusCodes
   }
-}
-
-function percentile(sorted: number[], p: number): number {
-  if (sorted.length === 0) return 0
-  const idx = Math.ceil((p / 100) * sorted.length) - 1
-  return sorted[Math.max(0, idx)]
 }
 
 async function postComment(
